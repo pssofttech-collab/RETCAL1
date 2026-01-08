@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superannuation Date Calculator | TamilNadu Government</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #047857;
+            --accent: #f59e0b;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #dbeafe 0%, #f1f5f9 50%, #ecfdf5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .panel {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .panel-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .icon-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .icon-input {
+            background: #dbeafe;
+        }
+
+        .icon-output {
+            background: #d1fae5;
+        }
+
+        /* Input Styles */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-label svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-muted);
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #f8fafc;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        input[type="date"]:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Radio Button Group */
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+            font-weight: 500;
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-label {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .radio-option input[type="radio"]:focus + .radio-label {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .radio-dot {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-label .radio-dot {
+            border-color: var(--primary);
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-label .radio-dot::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* Output Styles */
+        .output-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .output-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .output-value {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border: 2px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        .output-value.highlight {
+            background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
+            border-color: #fcd34d;
+            color: #b45309;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .info-box-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-box p {
+            font-size: 0.85rem;
+            color: #92400e;
+            line-height: 1.5;
+        }
+
+        /* Live Ticker */
+        .live-ticker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1rem;
+            padding: 10px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .footer strong {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Superannuation Date Calculator
+        </h1>
+        <p>Calculate your retirement date as per the superannuation rules of TamilNadu Government employees. The last working day of the month in which you attain retirement age is your superannuation date.</p>
+    </header>
+
+    <div class="calculator-container">
+        <!-- Inputs Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <div class="icon-circle icon-input">📝</div>
+                <h2>Inputs</h2>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Enter Date of Birth
+                </label>
+                <input type="date" id="dob" value="1977-03-07">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Retirement Age
+                </label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="age60" name="retireAge" value="60" checked>
+                        <label for="age60" class="radio-label">
+                            <span class="radio-dot"></span>
+                            60 Years
+                        </label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="age62" name="retireAge" value="62">
+                        <label for="age62" class="radio-label">
+                            <span class="radio-dot"></span>
+                            62 Years
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <span class="info-box-icon">💡</span>
+                <p>The superannuation date is the <strong>last working day</strong> of the month in which you complete your retirement age. Weekends (Saturday/Sunday) are excluded.</p>
+            </div>
+        </div>
+
+        <!-- Outputs Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <div class="icon-circle icon-output">📊</div>
+                <h2>Outputs</h2>
+            </div>
+
+            <div class="output-group">
+                <label class="output-label">
+                    🎯 Superannuation Date
+                </label>
+                <div class="output-value" id="superannuation-date">--</div>
+            </div>
+
+            <div class="output-group">
+                <label class="output-label">
+                    ⏳ Remaining Service
+                </label>
+                <div class="output-value highlight" id="remaining-service">--</div>
+            </div>
+
+            <div class="output-group">
+                <label class="output-label">
+                    📅 Retirement Month Details
+                </label>
+                <div class="output-value" id="month-detail" style="font-size: 0.95rem; font-weight: 500;">--</div>
+            </div>
+
+            <div class="live-ticker">
+                <span class="live-dot"></span>
+                <span id="current-time">Calculating...</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <strong>Note:</strong> This calculator is particularly useful for TamilNadu Government employees to plan their finances, pensions, and post-retirement activities effectively.
+    </footer>
+
+    <script>
+        // DOM Elements
+        const dobInput = document.getElementById('dob');
+        const age60Radio = document.getElementById('age60');
+        const age62Radio = document.getElementById('age62');
+        
+        // Outputs
+        const superannuationDateEl = document.getElementById('superannuation-date');
+        const remainingServiceEl = document.getElementById('remaining-service');
+        const monthDetailEl = document.getElementById('month-detail');
+        const currentTimeEl = document.getElementById('current-time');
+
+        // --- Core Logic ---
+
+        function getLastDayOfMonth(year, month) {
+            // month is 0-indexed (0 = Jan, 11 = Dec)
+            // Day 0 of next month = last day of current month
+            return new Date(year, month + 1, 0);
+        }
+
+        function getLastWorkingDayOfMonth(year, month) {
+            let lastDay = getLastDayOfMonth(year, month);
+            let dayOfWeek = lastDay.getDay();
+
+            // 0 = Sunday, 6 = Saturday
+            if (dayOfWeek === 0) {
+                // Sunday -> go back to Friday
+                lastDay.setDate(lastDay.getDate() - 2);
+            } else if (dayOfWeek === 6) {
+                // Saturday -> go back to Friday
+                lastDay.setDate(lastDay.getDate() - 1);
+            }
+
+            return lastDay;
+        }
+
+        function formatDate(date) {
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return date.toLocaleDateString('en-GB', options).replace(/\//g, '-');
+        }
+
+        function formatDateLong(date) {
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            return date.toLocaleDateString('en-GB', options);
+        }
+
+        function calculateRemainingService(from, to) {
+            let years = to.getFullYear() - from.getFullYear();
+            let months = to.getMonth() - from.getMonth();
+            let days = to.getDate() - from.getDate();
+
+            if (days < 0) {
+                months--;
+                // Get days in previous month
+                const prevMonth = new Date(to.getFullYear(), to.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            return { years, months, days };
+        }
+
+        function calculate() {
+            const dob = new Date(dobInput.value);
+            if (isNaN(dob.getTime())) {
+                superannuationDateEl.textContent = 'Invalid Date';
+                remainingServiceEl.textContent = '--';
+                monthDetailEl.textContent = '--';
+                return;
+            }
+
+            // Get selected retirement age
+            const retireAge = document.querySelector('input[name="retireAge"]:checked').value;
+            const retireAgeNum = parseInt(retireAge);
+
+            // Calculate retirement birthday
+            const retireYear = dob.getFullYear() + retireAgeNum;
+            const retireMonth = dob.getMonth(); // 0-indexed
+
+            // Get last working day of that month
+            const superannuationDate = getLastWorkingDayOfMonth(retireYear, retireMonth);
+
+            // Display Superannuation Date
+            superannuationDateEl.textContent = formatDate(superannuationDate);
+
+            // Calculate Remaining Service
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (superannuationDate <= today) {
+                remainingServiceEl.textContent = 'Already Retired';
+                remainingServiceEl.style.background = 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)';
+                remainingServiceEl.style.borderColor = '#f87171';
+                remainingServiceEl.style.color = '#b91c1c';
+            } else {
+                const remaining = calculateRemainingService(today, superannuationDate);
+                remainingServiceEl.textContent = `${remaining.years} Years, ${remaining.months} Months, ${remaining.days} Days`;
+                remainingServiceEl.style.background = 'linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%)';
+                remainingServiceEl.style.borderColor = '#fcd34d';
+                remainingServiceEl.style.color = '#b45309';
+            }
+
+            // Month Detail
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            
+            const lastDayOfMonth = getLastDayOfMonth(retireYear, retireMonth);
+            monthDetailEl.innerHTML = `
+                ${monthNames[retireMonth]} ${retireYear}<br>
+                <small style="color: var(--text-muted);">Last day: ${lastDayOfMonth.getDate()} (${dayNames[lastDayOfMonth.getDay()]}) → Working: ${superannuationDate.getDate()} (${dayNames[superannuationDate.getDay()]})</small>
+            `;
+        }
+
+        function updateCurrentTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'short', 
+                day: '2-digit', 
+                month: 'short', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            currentTimeEl.textContent = 'Today: ' + now.toLocaleDateString('en-GB', options);
+        }
+
+        // Event Listeners
+        dobInput.addEventListener('change', calculate);
+        age60Radio.addEventListener('change', calculate);
+        age62Radio.addEventListener('change', calculate);
+
+        // Initialize
+        function init() {
+            calculate();
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+            // Recalculate every minute to keep remaining service accurate
+            setInterval(calculate, 60000);
+        }
+
+        init();
+    </script>
+</body>
+</html>
